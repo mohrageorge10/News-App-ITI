@@ -9,4 +9,5 @@ class AppColors
   static const Color yellow = Color(0xffFFA500);
   static const Color primary = Color(0xff001F3F);
   static const Color cancel = Color(0xff0E0AB1);
+  static const Color grey = Colors.grey;
 }

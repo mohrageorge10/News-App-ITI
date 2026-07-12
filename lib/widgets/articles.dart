@@ -10,7 +10,7 @@ class Articles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      flex: 10,
+      flex: 8,
       child: ListView.separated(
         shrinkWrap: true,
         physics: BouncingScrollPhysics(),

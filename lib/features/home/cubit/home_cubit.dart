@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:meta/meta.dart';
 import 'package:news_app/Models/article_model.dart';
 import 'package:news_app/core/api_constants.dart';
 
@@ -25,6 +24,30 @@ class HomeCubit extends Cubit<HomeState> {
 
     final articles = response.data[ApiConstants.articles] as List;
     final data = articles.map((art) => ArticleModel.fromJson(art)).toList();
+
+      emit(HomeSuccess(data));
+    }on DioException catch (e) {
+      
+      emit(HomeFailure(e.message??"Error found"));
+    }
+    catch (e) {
+      emit(HomeFailure(e.toString()));
+    }
+  }
+
+  // ============= Get Search Data =============
+  Future<void> getSearchData({required String query}) async {
+    try {
+      emit(HomeLoading());
+      final Response response = await dio.get(
+        "${ApiConstants.baseUrl}${ApiConstants.everything}",
+        queryParameters: {
+          "q": query,
+          ApiConstants.apiKey: ApiConstants.apiKeyValue,
+        },
+      );
+
+    final data = (response.data[ApiConstants.articles] as List).map((art) => ArticleModel.fromJson(art)).toList();
 
       emit(HomeSuccess(data));
     }on DioException catch (e) {

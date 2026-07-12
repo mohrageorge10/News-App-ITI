@@ -16,6 +16,7 @@ class _NewsCategoriesState extends State<NewsCategories> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
+      flex: 1,
       child: ListView.separated(
         itemBuilder: (context, index) {
           return GestureDetector(

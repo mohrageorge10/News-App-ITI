@@ -17,6 +17,11 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
   );
 
+  static const kText18Black = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+  );
+
   static const kText16BlackBold = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.bold,
@@ -44,5 +49,11 @@ class AppTextStyles {
     color: AppColors.white,
     fontWeight: FontWeight.w500,
     fontSize: 12,
+  );
+
+  static const kText16WhiteBold = TextStyle(
+    color: AppColors.white,
+    fontWeight: FontWeight.bold,
+    fontSize: 16,
   );
 }
